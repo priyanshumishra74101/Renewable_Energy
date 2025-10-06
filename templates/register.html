@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Renewable Energy Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+
+<body>
+    <div class="left-content">
+        <h1 class="main-title">Create Account</h1>
+        <p class="tagline">Join us for a greener future</p>
+
+        <div class="features-list">
+            <div class="feature-item">
+                <span class="icon">🌱</span>
+                <p class="txt">Track your environmental impact</p>
+            </div>
+            <div class="feature-item">
+                <span class="icon">🌍</span>
+                <p class="txt">Connect with eco-conscious community</p>
+            </div>
+            <div class="feature-item">
+                <span class="icon">♻️</span>
+                <p class="txt">Make a difference together</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="register-container">
+        <div class="register-header">
+            <h2>Register</h2>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}" id="registerForm">
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Enter Your Name" required minlength="3">
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Enter Your Gmail" required>
+                <small id="emailHelp" class="help"></small>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" name="password" placeholder="Password" required minlength="8">
+                <small id="passwordHelp" class="help">Min 8 chars: uppercase, lowercase, number, special char</small>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password"
+                    required>
+                <small id="confirmHelp" class="help"></small>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="location" placeholder="Location" required>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+    </div>
+    <div class=""> </div>
+</body>
+
+</html>

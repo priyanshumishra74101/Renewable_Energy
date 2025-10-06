@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renewable Energy Monitor</title>
+    <link rel="shortcut icon"
+        href="https://sidcupfamilygolf.com/wp-content/themes/puttosaurus/favicons/favicon-32x32.png"
+        type="image/x-icon" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div id="nav">
+        <img src="{{ url_for('static', filename='images/img1.jpg') }}" alt="Image 1">
+        <h4><a href="#page1" class="nav-link">HOME</a></h4>
+        <h4><a href="#dashboard-work" class="nav-link">HOW IT WORKS</a></h4>
+        <h4><a href="/login" class="nav-link">Dashboard</a></h4>
+        <h4><a href="#about-us" class="nav-link">ABOUT US</a></h4>
+        <button class="btn" onclick="window.location.href='/login'">Login</button>
+        <style>
+            /* Navigation link styles */
+            .nav-link {
+                text-decoration: none;
+                color: inherit;
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+        </style>
+
+
+    </div>
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div><video autoplay loop muted width="600" controls>
+        <source src="{{ url_for('static', filename='videos/215303.mp4') }}" type="video/mp4">Your browser does not
+        support the video tag.
+    </video>
+    <div id="main">
+        <div id="page1">
+            <h1>Empowering Your Home </h1>
+            <h1>with Renewable Energy</h1>
+            <p>Our renewable energy monitoring system provides real-time insights into your power consumption and
+                generation. Passionate about sustainability,
+                data accuracy and making energy monitoring accessible to everyone. </p>
+            <div class="button"><button class="btn">Learn more</button><button class="btn"
+                    onclick="window.location.href='/register'">Get Started</button></div>
+            <div id="arrow"><i class="ri-arrow-down-line"></i></div>
+        </div>
+        <div id="page2">
+            <div id="scroller">
+                <div id="scroller-in">
+                    <h4>ESP32 MONITOR</h4>
+                    <h4>ENERGY ANALYTICS</h4>
+                    <h4>REAL-TIME DATA</h4>
+                    <h4>DASHBOARD</h4>
+                    <h4>SETTINGS</h4>
+                </div>
+                <div id="scroller-in">
+                    <h4>ESP32 MONITOR</h4>
+                    <h4>ENERGY ANALYTICS</h4>
+                    <h4>REAL-TIME DATA</h4>
+                    <h4>DASHBOARD</h4>
+                    <h4>SETTINGS</h4>
+                </div>
+            </div>
+            <div id="about-us"><img
+                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                    alt="" />
+                <div id="about-us-in">
+                    <h3>ABOUT OUR SYSTEM</h3>
+                    <p>
+                    <h2>Home to advanced ESP32-based monitoring technology,
+                        powered by Flask backend for real-time data processing. Complemented by voltage/current sensors,
+                        analytics dashboard and mobile app integration. There truly is something for everyone as we also
+                        boast two outdoor solar panel arrays with wind turbine integration. </h2>
+                    </p>
+                </div><img
+                    src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                    alt="" />
+            </div>
+            <div id="dashboard-work">
+                <div class="dashboard-content">
+                    <div class="dashboard-text">
+                        <h3>How Our Dashboard Works</h3>
+                        <p>Our energy monitoring dashboard provides real-time insights into your power consumption and
+                            generation. The ESP32 microcontroller continuously measures voltage and current from your
+                            renewable energy sources,
+                            then sends this data via WiFi to our Flask backend server. The server processes this
+                            information and displays it in an intuitive,
+                            easy-to-understand format that updates every few seconds. </p>
+                        <div class="dashboard-features">
+                            <div class="feature"><i class="ri-wifi-line"></i>
+                                <h4>Wireless Monitoring</h4>
+                                <p>ESP32 sends data wirelessly to our cloud server</p>
+                            </div>
+                            <div class="feature"><i class="ri-line-chart-line"></i>
+                                <h4>Real-time Analytics</h4>
+                                <p>View live energy consumption and generation data</p>
+                            </div>
+                            <div class="feature"><i class="ri-notification-3-line"></i>
+                                <h4>Smart Alerts</h4>
+                                <p>Get notified about unusual energy patterns</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-image"><img src="{{ url_for('static', filename='images/img2.jpg') }}"
+                            alt="Concept"></div>
+                </div>
+            </div>
+            <div id="page3">
+                <p>Excellent monitoring system,
+                    easy to install and provides valuable insights into our energy usage. The real-time data helped us
+                    reduce our electricity bill by 30%. The dashboard is intuitive and the mobile app keeps us informed
+                    even when we're away from home.
+                    Worth the investment if you're serious about renewable energy.
+                </p><img id="colon1"
+                    src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/quote-left.svg" alt="" /><img
+                    id="colon2" src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/quote-right.svg"
+                    alt="" />
+            </div>
+            <div id="page4">
+                <h1>WHAT ARE YOU WAITING FOR?</h1>
+                <div class="elem">
+                    <h2>ESP32 MONITOR</h2><img
+                        src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                        alt="" />
+                </div>
+                <div class="elem">
+                    <h2>ENERGY ANALYTICS</h2><img
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                        alt="" />
+                </div>
+                <div class="elem">
+                    <h2>REAL-TIME DASHBOARD</h2><img
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                        alt="" />
+                </div>
+            </div>
+            <div id="footer">
+                <div class="team-section">
+                    <h2>Team Members</h2>
+                    <div class="team-container">
+                        <div class="team-card">
+                            <div class="avatar">
+                                <div class="avatar-icon"></div>
+                            </div>
+                            <h3 class="name">Priyanshu Mishra</h3>
+                            <p class="role">Project Lead & Hardware Specialist</p>
+                            <p class="description">Electronics engineering student with passion for renewable energy
+                                systems and IoT applications</p>
+                        </div>
+                        <div class="team-card">
+                            <div class="avatar">
+                                <div class="avatar-icon"></div>
+                            </div>
+                            <h3 class="name">Durgesh Mishra</h3>
+                            <p class="role">Software Development & Data Analytics</p>
+                            <p class="description">Computer science enthusiast specializing in data visualization and
+                                web development</p>
+                        </div>
+                        <div class="team-card">
+                            <div class="avatar">
+                                <div class="avatar-icon"></div>
+                            </div>
+                            <h3 class="name">Harsh Nalawade</h3>
+                            <p class="role">Renewable Energy Research & System Integration</p>
+                            <p class="description">Environmental engineering student focused on sustainable energy
+                                solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js"
+                integrity="sha512-qF6akR/fsZAB4Co1QDDnUXWnaQseLGXoniuSuSlPQK6+aWhlMZcHzkasCSlnWoe+TJuudlka1/IQ01Dnhgq95g=="
+                crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/ScrollTrigger.min.js"
+                integrity="sha512-IHDCHrefnBT3vOCsvdkMvJF/MCPz/nBauQLzJkupa4Gn4tYg5a6VGyzIrjo6QAUy3We5HFOZUlkUpP0dkgE60A=="
+                crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            <script src="{{ url_for('static', filename='script.js') }}"></script>>
+</body>
+
+</html>

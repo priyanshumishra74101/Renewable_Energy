@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Power Monitor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div>
+
+    <!-- Navigation -->
+    <div id="nav">
+        <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <h2>IoT Power Monitor</h2>
+        </div>
+        <div id="nav-links">
+            <h4 class="nav-item active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</h4>
+            <h4 class="nav-item" data-tab="analytics"><i class="fas fa-chart-bar"></i> Analytics</h4>
+            <h4 class="nav-item" data-tab="renewable"><i class="fas fa-leaf"></i> Recommendations</h4>
+            <h4 class="nav-item" data-tab="settings"><i class="fas fa-cog"></i> Settings</h4>
+        </div>
+        <button class="btn logout-btn" onclick="window.location.href='/logout'">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <div id="main">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="tab-section active">
+            <div class="section-title">Real Time Dashboard</div>
+
+            <!-- Compact Metrics Row -->
+            <div class="compact-metrics">
+                <div class="compact-card blue-border">
+                    <div class="compact-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="compact-content">
+                        <div class="compact-label">Voltage</div>
+                        <div class="compact-value" id="voltage">228.7V</div>
+                    </div>
+                </div>
+                <div class="compact-card orange-border">
+                    <div class="compact-icon"><i class="fas fa-water"></i></div>
+                    <div class="compact-content">
+                        <div class="compact-label">Current</div>
+                        <div class="compact-value" id="current">14.8A</div>
+                    </div>
+                </div>
+                <div class="compact-card red-border">
+                    <div class="compact-icon"><i class="fas fa-plug"></i></div>
+                    <div class="compact-content">
+                        <div class="compact-label">Power</div>
+                        <div class="compact-value" id="power">3374W</div>
+                    </div>
+                </div>
+                <div class="compact-card cyan-border">
+                    <div class="compact-icon"><i class="fas fa-battery-three-quarters"></i></div>
+                    <div class="compact-content">
+                        <div class="compact-label">Energy</div>
+                        <div class="compact-value">181.6kWh</div>
+                    </div>
+                </div>
+                <div class="compact-card purple-border">
+                    <div class="compact-icon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="compact-content">
+                        <div class="compact-label">Cost</div>
+                        <div class="compact-value">₹1180.38</div>
+                    </div>
+                </div>
+                <div class="compact-card yellow-border">
+                    <div class="compact-icon"><i class="fas fa-calendar"></i></div>
+                    <div class="compact-content">
+                        <div class="compact-label">Monthly Estimate</div>
+                        <div class="compact-value">₹4680</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid-compact">
+                <!-- Power Chart -->
+                <div class="chart-card-compact">
+                    <div class="chart-header-compact">
+                        <div class="chart-title-compact"><i class="fas fa-chart-line"></i> Power Consumption (24 Hours)
+                        </div>
+                    </div>
+                    <canvas id="powerChart" height="250"></canvas>
+                </div>
+
+                <!-- Weather Widget -->
+                <div class="weather-card-compact">
+                    <div class="chart-header-compact">
+                        <div class="chart-title-compact"><i class="fas fa-cloud-sun"></i> Weather Information</div>
+                    </div>
+                    <div class="weather-content-compact">
+                        <div class="weather-location">NalaSopara, Maharashtra</div>
+                        <div class="weather-main">
+                            <div class="weather-icon-large"><i class="fas fa-cloud-sun"></i></div>
+                            <div class="weather-temp-large">38°C</div>
+                        </div>
+                        <div class="weather-desc-large">Partly Cloudy</div>
+                        <div class="weather-details-grid">
+                            <div class="weather-detail-item">
+                                <i class="fas fa-tint"></i> moisture: 72%
+                            </div>
+                            <div class="weather-detail-item">
+                                <i class="fas fa-wind"></i> wind: 10 km/h
+                            </div>
+                            <div class="weather-detail-item">
+                                <i class="fas fa-sun"></i> UV Index: 6
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Renewable Suggestions (Compact) -->
+            <div class="suggestions-compact">
+                <div class="suggestion-card solar-suggest">
+                    <i class="fas fa-solar-panel"></i> Solar Energy: High Potential (85%) - Annual Savings ₹4,500
+                </div>
+                <div class="suggestion-card wind-suggest">
+                    <i class="fas fa-wind"></i> Wind Energy: Medium Potential (65%) - Annual Savings ₹2,800
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analytics" class="tab-section">
+            <div class="section-title">Power Analytics</div>
+            <p class="section-subtitle">Detailed Analytics Coming Soon!</p>
+
+            <div class="analytics-preview-grid">
+                <div class="preview-card blue-bg">
+                    <div class="preview-icon"><i class="fas fa-database"></i></div>
+                    <div class="preview-value">27</div>
+                    <div class="preview-label">Data Points</div>
+                </div>
+                <div class="preview-card green-bg">
+                    <div class="preview-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="preview-value">2672</div>
+                    <div class="preview-label">Current Power (W)</div>
+                </div>
+                <div class="preview-card cyan-bg">
+                    <div class="preview-icon"><i class="fas fa-clock"></i></div>
+                    <div class="preview-value">24/7</div>
+                    <div class="preview-label">Monitoring</div>
+                </div>
+            </div>
+
+            <div class="coming-soon-content">
+                <h3>This page will include:</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Historical power consumption charts</li>
+                    <li><i class="fas fa-check"></i> Energy usage patterns</li>
+                    <li><i class="fas fa-check"></i> Cost analysis over time</li>
+                    <li><i class="fas fa-check"></i> Efficiency metrics</li>
+                    <li><i class="fas fa-check"></i> Consumption predictions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Renewable Section -->
+        <div id="renewable" class="tab-section">
+            <div class="section-title">Renewable Energy Recommendations</div>
+            <p class="section-subtitle">Based on your location's weather conditions and current power consumption
+                patterns</p>
+
+            <div class="renewable-grid-compact">
+                <!-- Solar Card -->
+                <div class="renewable-compact-card solar-card">
+                    <div class="renewable-compact-header">
+                        <div class="renewable-compact-icon"><i class="fas fa-sun"></i></div>
+                        <div class="renewable-compact-title">Solar Energy</div>
+                        <span class="badge-excellent">Excellent Potential</span>
+                        <span class="badge-efficiency">68% Efficiency</span>
+                    </div>
+                    <div class="efficiency-bar-container">
+                        <div class="efficiency-bar-fill" style="width: 68%"></div>
+                    </div>
+                    <div class="renewable-stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">3305</div>
+                            <div class="stat-text">kWh/month</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">₹21481</div>
+                            <div class="stat-text">Monthly Savings</div>
+                        </div>
+                    </div>
+                    <div class="payback-info">Payback Period: 55 years</div>
+                    <div class="weather-info-compact">
+                        <strong>Current Weather:</strong><br>
+                        Solar Radiation: 712 W/m² | Cloud Cover: 11% | Temp: 27°C
+                    </div>
+                    <div class="recommendation-badge highly">Highly Recommended</div>
+                </div>
+
+                <!-- Wind Card -->
+                <div class="renewable-compact-card wind-card">
+                    <div class="renewable-compact-header">
+                        <div class="renewable-compact-icon"><i class="fas fa-wind"></i></div>
+                        <div class="renewable-compact-title">Wind Energy</div>
+                        <span class="badge-good">Good Potential</span>
+                        <span class="badge-efficiency">72% Efficiency</span>
+                    </div>
+                    <div class="efficiency-bar-container">
+                        <div class="efficiency-bar-fill wind-fill" style="width: 72%"></div>
+                    </div>
+                    <div class="renewable-stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">2250</div>
+                            <div class="stat-text">kWh/month</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">₹14625</div>
+                            <div class="stat-text">Monthly Savings</div>
+                        </div>
+                    </div>
+                    <div class="payback-info">Payback Period: 114 years</div>
+                    <div class="weather-info-compact">
+                        <strong>Current Weather:</strong><br>
+                        Wind Speed: 9 km/h | Direction: Variable | Consistency: Good
+                    </div>
+                    <div class="recommendation-badge recommended">Recommended</div>
+                </div>
+
+                <!-- Hybrid Card -->
+                <div class="renewable-compact-card hybrid-card">
+                    <div class="renewable-compact-header">
+                        <div class="renewable-compact-icon">
+                            <i class="fas fa-solar-panel"></i>
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="renewable-compact-title">Hybrid Solar + Wind System</div>
+                    </div>
+                    <p class="hybrid-description">
+                        <strong>Combined Renewable Energy Solution</strong><br>
+                        Based on your location's weather patterns and power consumption, a hybrid system combining both
+                        solar and wind energy could provide optimal renewable energy generation.
+                    </p>
+                    <div class="renewable-stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">₹31719</div>
+                            <div class="stat-text">Combined Monthly Savings</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">86.0 years</div>
+                            <div class="stat-text">Average Payback</div>
+                        </div>
+                    </div>
+                    <div class="hybrid-benefits">
+                        <strong>Benefits:</strong>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Complementary generation during different weather
+                                conditions</li>
+                            <li><i class="fas fa-check-circle"></i> Higher overall energy independence</li>
+                            <li><i class="fas fa-check-circle"></i> Better return on investment</li>
+                            <li><i class="fas fa-check-circle"></i> Reduced grid dependency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="tab-section">
+            <div class="settings-layout">
+                <div class="settings-main">
+                    <div class="section-title-small"><i class="fas fa-cog"></i> Settings</div>
+
+                    <div class="settings-form">
+                        <div class="form-row">
+                            <div class="form-group-compact">
+                                <label>Electricity Rate (₹/kWh)</label>
+                                <input type="number" id="electricity-rate" value="6.5" step="0.1">
+                                <small>Current rate in Maharashtra: ₹6.5/kWh</small>
+                            </div>
+                            <div class="form-group-compact">
+                                <label>Refresh Interval (ms)</label>
+                                <input type="number" id="refresh-interval" value="2000" step="100">
+                                <small>Data refresh rate (2000ms = 2 seconds)</small>
+                            </div>
+                        </div>
+
+                        <!-- Weather Section -->
+                        <div class="weather-settings-section">
+                            <h3><i class="fas fa-cloud-sun"></i> Current Location Weather</h3>
+
+                            <div class="weather-controls">
+                                <button type="button" class="btn-get-weather" onclick="getCurrentLocationWeather()">
+                                    <i class="fas fa-map-marker-alt"></i> Get My Location Weather
+                                </button>
+                            </div>
+
+                            <!-- Weather Display Card -->
+                            <div id="weather-display" class="weather-display-card" style="display: none;">
+                                <div class="weather-card-header">
+                                    <h3 id="weather-location-name">Loading...</h3>
+                                    <span id="weather-time" class="weather-time"></span>
+                                </div>
+                                <div class="weather-card-body">
+                                    <div class="weather-main-info">
+                                        <img id="weather-icon" src="" alt="Weather Icon" class="weather-icon-img">
+                                        <div class="weather-temp-section">
+                                            <div id="weather-temp" class="weather-temp-large">--°C</div>
+                                            <div id="weather-condition" class="weather-condition-text">--</div>
+                                        </div>
+                                    </div>
+                                    <div class="weather-details-row">
+                                        <div class="weather-detail-box">
+                                            <i class="fas fa-tint"></i>
+                                            <span id="weather-humidity">--</span>
+                                            <small>Humidity</small>
+                                        </div>
+                                        <div class="weather-detail-box">
+                                            <i class="fas fa-wind"></i>
+                                            <span id="weather-wind">--</span>
+                                            <small>Wind Speed</small>
+                                        </div>
+                                        <div class="weather-detail-box">
+                                            <i class="fas fa-eye"></i>
+                                            <span id="weather-visibility">--</span>
+                                            <small>Visibility</small>
+                                        </div>
+                                        <div class="weather-detail-box">
+                                            <i class="fas fa-compress"></i>
+                                            <span id="weather-pressure">--</span>
+                                            <small>Pressure</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="weather-error" class="weather-error" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span id="weather-error-text">Failed to load weather data</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <span id="notification-text">Welcome!</span>
+            <button onclick="closeNotification()">&times;</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+
+</html>
